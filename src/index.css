@@ -1,13 +1,191 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* src/index.css */
+
+/* Light Mode (Default) */
+:root {
+  --bg-color: #f8f9fa;
+  --text-color: #212529;
+  --card-bg: #ffffff;
+  --card-border: #dee2e6;
+  --card-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  --input-bg: #ffffff;
+  --input-border: #ced4da;
+  --input-text: #212529;
+  --badge-bg: #e9ecef;
+  --badge-text: #495057;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* Dark Mode */
+[data-theme="dark"] {
+  --bg-color: #1a1a2e;
+  --text-color: #eaeaea;
+  --card-bg: #16213e;
+  --card-border: #333333;
+  --card-shadow: 0 4px 6px rgba(0,0,0,0.5);
+  --input-bg: #0f3460;
+  --input-border: #4a4a4a;
+  --input-text: #eaeaea;
+  --badge-bg: #0f3460;
+  --badge-text: #eaeaea;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s, color 0.3s;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* Bootstrap Card Fix for Dark Mode */
+.card {
+  background-color: var(--card-bg) !important;
+  color: var(--text-color) !important;
+  border-color: var(--card-border) !important;
+  box-shadow: var(--card-shadow) !important;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s !important;
+}
+
+/* Card Body */
+.card-body {
+  color: var(--text-color) !important;
+}
+
+/* Card Title */
+.card-title, .card-header {
+  color: var(--text-color) !important;
+}
+
+/* Card Text */
+.card-text, .card-footer {
+  color: var(--text-color) !important;
+}
+
+/* Form Controls */
+.form-control, .form-select {
+  background-color: var(--input-bg) !important;
+  color: var(--input-text) !important;
+  border-color: var(--input-border) !important;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s !important;
+}
+
+.form-control:focus, .form-select:focus {
+  background-color: var(--input-bg) !important;
+  color: var(--input-text) !important;
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25) !important;
+}
+
+/* Badges */
+.badge {
+  background-color: var(--badge-bg) !important;
+  color: var(--badge-text) !important;
+}
+
+/* Buttons */
+.btn {
+  color: var(--text-color) !important;
+}
+
+.btn-primary {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+
+.btn-secondary {
+  background-color: var(--secondary-color) !important;
+  border-color: var(--secondary-color) !important;
+}
+
+/* Alerts */
+.alert {
+  background-color: var(--card-bg) !important;
+  color: var(--text-color) !important;
+  border-color: var(--card-border) !important;
+}
+
+/* Pagination */
+.pagination .page-link {
+  background-color: var(--card-bg) !important;
+  color: var(--text-color) !important;
+  border-color: var(--card-border) !important;
+}
+
+.pagination .page-item.active .page-link {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+
+/* Spinner */
+.spinner-border {
+  color: var(--primary-color) !important;
+}
+
+/* Close Button */
+.btn-close {
+  filter: invert(0) !important;
+}
+
+/* Smooth transitions for all elements */
+* {
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s !important;
+}
+
+/* Custom scrollbar for dark mode */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-color);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color);
+}
+
+/* Avatar Circle */
+.avatar-circle {
+  background-color: var(--primary-color) !important;
+  color: white !important;
+}
+
+/* Text Muted */
+.text-muted {
+  color: var(--text-color) !important;
+  opacity: 0.7 !important;
+}
+
+/* Border Bottom */
+.border-bottom {
+  border-bottom-color: var(--card-border) !important;
+}
+
+/* Border Top */
+.border-top {
+  border-top-color: var(--card-border) !important;
+}
+
+/* Border Left */
+.border-left {
+  border-left-color: var(--card-border) !important;
+}
+
+/* Border Right */
+.border-right {
+  border-right-color: var(--card-border) !important;
+}
+
+/* Border */
+.border {
+  border-color: var(--card-border) !important;
+}
+
+/* Shadow */
+.shadow, .shadow-sm, .shadow-lg {
+  box-shadow: var(--card-shadow) !important;
 }
